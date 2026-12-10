@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   ESTORA design tokens
+   Color contrast notes (on ivory #F7F5F0):
+   - ink #20211F ............ 15.3:1  body + headings
+   - muted #67655F .......... 5.6:1   secondary text (AA)
+   - bronze-deep #7A6345 .... 5.4:1   small accent text (AA)
+   - bronze #A58B68 ......... 3.0:1   decorative / large text only
+   - soft gray #898780 ...... 3.4:1   decorative rules and icons only
+--------------------------------------------------------------------------- */
+@theme {
+  --color-ivory: #f7f5f0;
+  --color-paper: #ffffff;
+  --color-ink: #20211f;
+  --color-stone: #d8d4cc;
+  --color-stone-soft: #ebe8e1;
+  --color-bronze: #a58b68;
+  --color-bronze-deep: #7a6345;
+  --color-gray: #898780;
+  --color-muted: #67655f;
+  --color-danger: #9b2c2c;
+  --color-success: #2f5d46;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  /* Also limited by viewport height, so the hero fits short laptop screens. */
+  --text-display: clamp(2.75rem, min(1.6rem + 5.2vw, 13svh), 6.5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: clamp(2.5rem, 1.75rem + 3.4vw, 4.75rem);
+  --text-h1--line-height: 1.02;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h2: clamp(2rem, 1.5rem + 2.2vw, 3.5rem);
+  --text-h2--line-height: 1.06;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --text-h3--line-height: 1.15;
+  /* Small scale: every size used outside headings */
+  --text-label: 0.6875rem;
+  --text-caption: 0.75rem;
+  --text-small: 0.8125rem;
+  --text-copy: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-title-sm: 1.5rem;
+  --text-title: 1.75rem;
+  --text-title-lg: 2.125rem;
+  --text-figure: 2.75rem;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.22em;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-site: 88rem;
+  --spacing-section: clamp(5rem, 3.5rem + 6vw, 10rem);
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
+
+  --animate-hero-in: hero-in 1.4s var(--ease-premium) both;
+  --animate-fade-up: fade-up 1s var(--ease-premium) both;
+
+  @keyframes hero-in {
+    from {
+      transform: scale(1.08);
+      opacity: 0.6;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes fade-up {
+    from {
+      transform: translateY(18px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    background-color: var(--color-ivory);
+  }
+
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif font-normal text-balance;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-serif {
+    /* Cormorant defaults to old-style figures, which read as uneven in prices. */
+    font-variant-numeric: lining-nums;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-bronze);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bronze-deep);
+    outline-offset: 3px;
+  }
+
+  [data-on-dark] :focus-visible,
+  [data-on-dark]:focus-visible {
+    outline-color: var(--color-ivory);
+  }
+
+  dialog::backdrop {
+    background: rgb(20 20 18 / 0.72);
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+}
+
+/* A utility (not a component class) so responsive variants like md:container-site work. */
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-eyebrow font-sans font-semibold uppercase text-bronze-deep;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-premium);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .field-input {
+    @apply w-full rounded-none border border-stone bg-paper px-4 py-3 text-copy text-ink placeholder:text-muted/70 transition-colors duration-300 outline-none;
+  }
+  .field-input:hover {
+    border-color: var(--color-gray);
+  }
+  .field-input:focus-visible {
+    outline: 2px solid var(--color-bronze-deep);
+    outline-offset: 0;
+    border-color: var(--color-bronze-deep);
+  }
+  .field-input[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  .select-chevron {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2320211f' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Native <dialog> entry/exit transitions */
+  .dialog-fade {
+    opacity: 0;
+    transition:
+      opacity 0.35s var(--ease-premium),
+      overlay 0.35s allow-discrete,
+      display 0.35s allow-discrete;
+  }
+  .dialog-fade[open] {
+    opacity: 1;
+  }
+  @starting-style {
+    .dialog-fade[open] {
+      opacity: 0;
+    }
+  }
+
+  .drawer-panel {
+    transform: translateX(100%);
+    transition:
+      transform 0.45s var(--ease-premium),
+      overlay 0.45s allow-discrete,
+      display 0.45s allow-discrete;
+  }
+  .drawer-panel[open] {
+    transform: translateX(0);
+  }
+  @starting-style {
+    .drawer-panel[open] {
+      transform: translateX(100%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The admin header is dark, so an empty scrollbar gutter beside it would show. */
+html:has([data-admin]) {
+  scrollbar-gutter: auto;
+}
+
+/* Lock page scroll while any modal dialog is open */
+html:has(dialog[open]:modal):not(:has([data-admin])) {
+  overflow: hidden;
+  /* Colors the reserved scrollbar gutter, which would otherwise show as a pale strip. */
+  background-color: var(--color-ink);
+}
+
+/* Signature shape: an arched threshold. */
+@utility arch {
+  border-radius: 999px 999px 0 0;
+}

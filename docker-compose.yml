@@ -1,0 +1,21 @@
+# The database for developing on your own computer. Start it with: npm run db:up
+# Production uses a hosted database instead.
+name: estora
+services:
+  database:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: estora
+      POSTGRES_DB: estora
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run npm run setup first}
+    ports:
+      # Only this computer can connect. 5433, because a PostgreSQL installed on Windows uses 5432.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U estora -d estora -h 127.0.0.1"]
+      interval: 2s
+      retries: 30
+volumes:
+  database:

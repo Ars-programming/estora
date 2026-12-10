@@ -1,0 +1,80 @@
+{
+  "name": "estora",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint --max-warnings 0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check:images": "node scripts/check-images.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run test:e2e",
+    "setup": "node scripts/setup.mjs",
+    "db:up": "docker compose --env-file .env.local up -d --wait",
+    "db:down": "docker compose --env-file .env.local down",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/db-migrate.ts",
+    "db:seed": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/db-seed.ts",
+    "db:backup": "node --env-file-if-exists=.env.local scripts/db-backup.mjs backup",
+    "db:restore": "node --env-file-if-exists=.env.local scripts/db-backup.mjs restore",
+    "admin:create": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/admin.ts create",
+    "admin:reset": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/admin.ts reset",
+    "preview": "tsx --conditions=react-server scripts/preview.ts",
+    "preview:admin": "tsx --conditions=react-server scripts/preview.ts --admin create"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.13",
+    "@vercel/blob": "2.4.0",
+    "better-auth": "^1.7.30",
+    "drizzle-orm": "^0.45.4",
+    "lucide-react": "^1.89.0",
+    "motion": "^15.0.2",
+    "next": "16.5.1",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "^7.93.0",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@better-auth/utils": "^0.5.2",
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-socket": "^0.3.3",
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.1",
+    "axe-core": "^4.14.1",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "jsdom": "^31.0.1",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.12"
+    }
+  }
+}

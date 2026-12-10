@@ -1,0 +1,1 @@
+ALTER TABLE "user" ADD COLUMN "temporary_until" timestamp with time zone;

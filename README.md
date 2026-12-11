@@ -178,10 +178,10 @@ docs/            Portfolio images and notes
 | Test | Passed | Failed | Skipped |
 | --- | ---: | ---: | ---: |
 | Code tests: unit, component and server | **222** | 0 | 0 |
-| Browser tests in Microsoft Edge | **58** | 0 | 0 |
-| Browser tests in Google Chrome | **58** | 0 | 0 |
+| Browser tests in Microsoft Edge | **59** | 0 | 0 |
+| Browser tests in Google Chrome | **59** | 0 | 0 |
 
-*Last run on a local Windows computer on December 11, 2026. The 58 browser tests are the same in both browsers.*
+*Last run on a local Windows computer on December 11, 2026. The 59 browser tests are the same in both browsers.*
 
 ESLint, TypeScript and the production build also pass. Browser tests include automated accessibility checks with axe.
 

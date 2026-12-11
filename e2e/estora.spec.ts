@@ -147,6 +147,33 @@ test("5. multiple filters work together, in the URL and through browser history"
   await expect(count(page)).toContainText("of 26");
 });
 
+test("5b. choices made faster than the page redraws are all kept", async ({ page }) => {
+  // Clicks everything at once, like quick taps on a slow phone.
+  const clickAll = (selector: string, names: string[]) =>
+    page.waitForFunction(([selector, names]) => {
+      const found = [...document.querySelectorAll<HTMLElement>(selector)];
+      const wanted = names.map((name) => found.find((element) => (element.getAttribute("aria-label") ?? element.textContent) === name));
+      // The catalog can hydrate after the header does.
+      if (!wanted.every((element) => element && Object.keys(element).some((key) => key.startsWith("__reactProps")))) return false;
+      wanted.forEach((element) => element!.click());
+      return true;
+    }, [selector, names] as const);
+
+  await open(page, "/properties");
+  await clickAll("aside label", ["Buy", "Villa", "5+"]);
+  await expect(page).toHaveURL("/properties?status=sale&type=villa&beds=5");
+  await expect(count(page)).toHaveText("Showing 1–5 of 5 residences");
+
+  await clickAll("[aria-label='Active filters'] button", ["Remove filter: For sale", "Remove filter: Villa"]);
+  await expect(page).toHaveURL("/properties?beds=5");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, "/properties");
+  await page.getByRole("button", { name: "Filters" }).click();
+  await clickAll("#filters-drawer label", ["Rent", "Penthouse"]);
+  await expect(page).toHaveURL("/properties?status=rent&type=penthouse");
+});
+
 test("6. sorting works", async ({ page }) => {
   await open(page, "/properties?status=sale");
   const prices = async () =>
@@ -355,12 +382,18 @@ test("6b. rents are never ranked against sale prices", async ({ page }) => {
   await expect(page.getByRole("complementary", { name: "Refine" }).getByLabel("Max price")).toBeDisabled();
 });
 
-test("7c. share copies the listing link", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("7c. share copies the listing link", async ({ page, context, browserName }) => {
+  // Only Chromium lets a test read the clipboard. Elsewhere, note what the page copies.
+  const isReadable = browserName === "chromium";
+  if (isReadable) await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  else await page.addInitScript(() => {
+    navigator.clipboard.writeText = async (text) => void (document.documentElement.dataset.copied = text);
+  });
   await open(page, LISTING);
   await page.getByRole("button", { name: "Share" }).click();
   await expect(page.getByRole("button", { name: "Link copied" })).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(LISTING);
+  const copied = await page.evaluate((read) => (read ? navigator.clipboard.readText() : document.documentElement.dataset.copied), isReadable);
+  expect(copied).toBe(`http://localhost:3100${LISTING}`);
 });
 
 test("9b. clearing favorites can be undone", async ({ page }) => {
@@ -400,6 +433,8 @@ test("16. keyboard focus is visible in the search fields", async ({ page }) => {
 const AXE = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
 for (const width of [390, 1280]) {
   test(`17. no accessibility violations at ${width}px`, async ({ page }) => {
+    // Eight whole pages, scrolled slowly: more than the usual 30 seconds on a slow computer.
+    test.setTimeout(120_000);
     await page.setViewportSize({ width, height: 900 });
     for (const path of ["/", "/properties", LISTING, "/about", "/contact", "/favorites", "/privacy", "/project"]) {
       await page.goto(path);

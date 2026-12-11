@@ -18,11 +18,11 @@ export function Catalog({ properties }: { properties: readonly PropertySummary[]
   const [drawerOpen, setDrawerOpen] = useState(false);
   const resultsRef = useRef<HTMLDivElement>(null);
   const activeCount = getActiveFilterKeys(filters).length;
-  const clearAll = () => navigate(clearAllFilters(filters));
+  const clearAll = () => navigate(clearAllFilters);
   const mixesPrices = filters.sort !== "newest" && filters.status === null && result.total > 0;
 
   const goToPage = (page: number) => {
-    navigate({ ...filters, page });
+    navigate((current) => ({ ...current, page }));
     resultsRef.current?.focus({ preventScroll: true });
     // Smooth or instant scrolling follows the CSS, which respects reduced motion.
     resultsRef.current?.scrollIntoView({ block: "start" });

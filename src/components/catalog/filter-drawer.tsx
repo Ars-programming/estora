@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import { clearAllFilters, type PropertyFilters } from "@/lib/filters";
 import { useModalDialog } from "@/lib/use-modal-dialog";
 import { FilterControls } from "./filter-controls";
-import type { FilterPatch } from "./use-catalog";
+import type { FilterChange, FilterPatch } from "./use-catalog";
 
 interface FilterDrawerProps {
   open: boolean;
@@ -12,7 +12,7 @@ interface FilterDrawerProps {
   filters: PropertyFilters;
   total: number;
   apply: (patch: FilterPatch) => void;
-  navigate: (next: PropertyFilters) => void;
+  navigate: (change: FilterChange) => void;
 }
 
 /** Filters for phones and tablets. */
@@ -40,7 +40,7 @@ export function FilterDrawer({ open, onClose, filters, total, apply, navigate }:
         <div className="grid grid-cols-2 gap-3 border-t border-stone bg-paper px-6 py-4">
           <button
             type="button"
-            onClick={() => navigate(clearAllFilters(filters))}
+            onClick={() => navigate(clearAllFilters)}
             className="min-h-12 border border-stone text-caption font-semibold uppercase tracking-[0.16em]"
           >
             Clear all

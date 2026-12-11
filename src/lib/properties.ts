@@ -83,6 +83,8 @@ export function toSummary(property: Property): PropertySummary {
     area: property.area,
     waterfront: property.waterfront,
     featured: property.featured,
+    features: property.features,
+    amenities: property.amenities,
     createdAt: property.createdAt,
     image: property.images[0],
   };

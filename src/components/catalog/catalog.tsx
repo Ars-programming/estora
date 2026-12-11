@@ -34,8 +34,8 @@ export function Catalog({ properties }: { properties: readonly PropertySummary[]
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[17.5rem_1fr] lg:gap-14 xl:grid-cols-[19rem_1fr]">
         <aside aria-labelledby="filters-heading-desktop" className="hidden lg:block">
-          <div className="scrollbar-none sticky top-24 -m-1 max-h-[calc(100dvh-7rem)] overflow-y-auto p-1">
-            <div className="mb-8 flex items-baseline justify-between">
+          <div className="sticky top-24 -m-1 -mr-4 max-h-[calc(100dvh-7rem)] overflow-y-auto p-1 [scrollbar-color:var(--color-muted)_transparent] [scrollbar-gutter:stable] [scrollbar-width:thin]">
+            <div className="mb-8 flex items-baseline justify-between [@media(max-height:64rem)]:mb-4">
               <h2 id="filters-heading-desktop" className="font-serif text-2xl">
                 Refine
               </h2>

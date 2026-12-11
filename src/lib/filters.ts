@@ -4,7 +4,7 @@ import { formatCompactPrice, STATUS_LABEL, TYPE_LABEL } from "./format";
 /** The subset of listing fields the catalog needs to search, filter and sort. */
 export type Filterable = Pick<
   Property,
-  "name" | "city" | "country" | "address" | "price" | "status" | "type" | "bedrooms" | "bathrooms" | "area" | "waterfront" | "createdAt"
+  "name" | "city" | "country" | "address" | "price" | "status" | "type" | "bedrooms" | "bathrooms" | "area" | "waterfront" | "features" | "amenities" | "createdAt"
 >;
 
 export const SORT_OPTIONS = ["newest", "price-asc", "price-desc"] as const;
@@ -121,14 +121,18 @@ export function normalizeText(value: string): string {
     .trim();
 }
 
-/** Every whitespace-separated term must appear in the title or location fields. */
+/**
+ * Every whitespace-separated term must appear in the title or location fields, or
+ * start a word in the features or amenities, so "pool" finds "Heated pool".
+ */
 export function matchesQuery(property: Filterable, query: string): boolean {
   const terms = normalizeText(query).split(/\s+/).filter(Boolean);
   if (terms.length === 0) return true;
   const haystack = normalizeText(
     [property.name, property.city, property.country, property.address].join(" "),
   );
-  return terms.every((term) => haystack.includes(term));
+  const words = normalizeText([...property.features, ...property.amenities].join(" ")).split(/[^\p{L}\p{N}]+/u);
+  return terms.every((term) => haystack.includes(term) || words.some((word) => word.startsWith(term)));
 }
 
 export function applyFilters<T extends Filterable>(properties: readonly T[], filters: PropertyFilters): T[] {

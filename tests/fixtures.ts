@@ -13,6 +13,8 @@ export function listing(overrides: Partial<Filterable> = {}): Filterable {
     bathrooms: 2,
     area: 200,
     waterfront: false,
+    features: [],
+    amenities: [],
     createdAt: "2026-01-01",
     ...overrides,
   };

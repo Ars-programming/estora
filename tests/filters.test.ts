@@ -43,6 +43,13 @@ describe("search", () => {
     expect(found.map((p) => p.name)).toEqual(["Puerto Banús Marina Apartment"]);
   });
 
+  it("finds features and amenities by the start of a word", () => {
+    const home = listing({ features: ["Heated pool"], amenities: ["Résident’s gym"] });
+    for (const query of ["pool", "POOL", "poo", "resident", "gym lisbon"]) expect(matchesQuery(home, query), query).toBe(true);
+    for (const query of ["ool", "spa", "pool dubai"]) expect(matchesQuery(home, query), query).toBe(false);
+    expect(applyFilters(PROPERTIES, filters({ q: "pool" }))).toEqual(PROPERTIES.filter((p) => /\bpool/i.test([...p.features, ...p.amenities].join(" "))));
+  });
+
   it("treats an empty or blank query as no filter", () => {
     expect(matchesQuery(listing(), "   ")).toBe(true);
   });

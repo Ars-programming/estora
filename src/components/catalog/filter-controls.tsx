@@ -104,7 +104,7 @@ export function FilterControls({
   const priceHint = filters.status === "rent" ? " / month" : "";
 
   return (
-    <div className="flex flex-col gap-9">
+    <div className="flex flex-col gap-9 lg:[@media(max-height:64rem)]:gap-5">
       <ChipGroup
         legend="Listing"
         name={`${idPrefix}-status`}
@@ -199,7 +199,7 @@ export function FilterControls({
 
       <label
         htmlFor={`${idPrefix}-waterfront`}
-        className="flex min-h-11 cursor-pointer items-center justify-between gap-4 border-t border-stone pt-6 text-copy"
+        className="flex min-h-11 cursor-pointer items-center justify-between gap-4 border-t border-stone pt-6 text-copy lg:[@media(max-height:64rem)]:pt-4"
       >
         <span>Waterfront only</span>
         <input

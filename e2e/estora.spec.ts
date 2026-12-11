@@ -84,11 +84,29 @@ test("4. search works", async ({ page }) => {
   await expect(cards(page)).toHaveCount(1);
   await expect(cards(page)).toContainText("Puerto Banús Marina Apartment");
 
+  await search.fill("pool");
+  await expect(count(page)).toHaveText("Showing 1–12 of 18 residences");
+
   await search.fill("zzzz");
   await expect(page.getByTestId("empty-state")).toBeVisible();
   await page.getByTestId("empty-state").getByRole("button", { name: "Clear all filters" }).click();
   await expect(count(page)).toContainText("of 26");
   await expect(search).toHaveValue("");
+});
+
+test("4e. every filter can be reached in a short window", async ({ page }) => {
+  for (const height of [500, 600, 768, 900, 1080]) {
+    await page.setViewportSize({ width: 1366, height });
+    await open(page, "/properties");
+    const refine = page.getByRole("complementary", { name: "Refine" });
+    await refine.getByLabel("Waterfront only").scrollIntoViewIfNeeded();
+    await refine.getByLabel("Waterfront only").click();
+    await expect(page).toHaveURL("/properties?waterfront=1");
+    const panel = refine.locator("> div");
+    const [visible, all] = await panel.evaluate((element) => [element.clientHeight, element.scrollHeight]);
+    if (all > visible) await expect(panel, "shows a scrollbar").toHaveCSS("scrollbar-width", "thin");
+    else expect(all).toBe(visible);
+  }
 });
 
 test("4b. the homepage search opens a filtered catalog", async ({ page }) => {

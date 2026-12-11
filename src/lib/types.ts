@@ -79,5 +79,7 @@ export type PropertySummary = Pick<
   | "area"
   | "waterfront"
   | "featured"
+  | "features"
+  | "amenities"
   | "createdAt"
 > & { image: PropertyImage };

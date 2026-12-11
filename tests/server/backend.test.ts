@@ -62,7 +62,7 @@ describe("every admin page and action checks who is asking", () => {
   it.each(files.filter((file) => file.endsWith("actions.ts")))("%s", (file) => {
     const source = readFileSync(file, "utf8");
     const actions = source.match(/export async function/g) ?? [];
-    const guarded = source.match(/export async function \w+\([^]*?\): Promise<Result> \{\n  return as(Admin|Owner)\(/g) ?? [];
+    const guarded = source.match(/export async function \w+\([^]*?\): Promise<Result> \{\r?\n  return as(Admin|Owner)\(/g) ?? [];
     expect(actions.length).toBeGreaterThan(0);
     expect(guarded).toHaveLength(actions.length);
   });

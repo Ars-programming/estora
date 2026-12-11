@@ -1,162 +1,317 @@
+<div align="center">
+
 # ESTORA
 
-A premium real estate site for a fictional international brand: a public catalog with inquiry forms, and a private admin area to run it. One full-stack project, built with Next.js 16, React 19, TypeScript and Tailwind CSS.
+**Full-Stack Real Estate Platform**
 
-> **Demonstration only.** ESTORA is not a real company. Every property, price, address, availability status, testimonial and contact detail is invented. Nothing is offered for sale or rent. Photographs come from Unsplash and do not show the listings they illustrate.
+A luxury property website with a public catalog and a private admin panel,<br>
+built with Next.js, TypeScript and PostgreSQL.
 
-## Features
+<img src="docs/portfolio/homepage.webp" alt="ESTORA homepage: a modern house at dusk behind the headline Homes of rare architecture and quiet distinction" width="100%">
 
-- **Pages:** home, property catalog, property detail (26 listings), favorites, about, about this project, contact, privacy and terms, plus custom 404 and error pages.
-- **Catalog:** search by name or location; filters for buy/rent, type, price, bedrooms, bathrooms, area and waterfront; sorting; pagination. All filters live in the URL, so searches can be shared and the back button works.
-- **Property pages:** photo mosaic on desktop, swipe gallery on mobile, full-screen viewer with keyboard control, specifications, similar homes and an inquiry form.
-- **Favorites:** saved in the browser with `localStorage`; no account needed. Clearing or removing can be undone.
-- **Forms:** contact and inquiry messages are checked on the server, protected against spam and saved to the database.
-- **Admin area** (`/admin`): create, edit, publish, archive and delete listings; upload, describe and reorder photos; read, assign and annotate inquiries; manage the team. Owners control everything; editors cannot delete or manage people.
-- **Login:** no public sign-up, mandatory two-step login, limited attempts, sessions that can be revoked.
-- **SEO:** per-page metadata, canonical URLs, Open Graph and Twitter cards, sitemap, `robots.txt` and structured data.
-- **Security headers:** Content Security Policy, HSTS and related headers (`next.config.ts`).
-- **Accessibility:** checked by axe in the browser tests; keyboard navigation, visible focus, labeled controls, native dialogs and reduced-motion support.
+[Preview](#portfolio-preview) · [Features](#key-features) · [Architecture](#architecture) · [My role](#my-role) · [Run it locally](#local-installation)
 
-## Technology
+</div>
 
-| Area | Choice |
+> [!NOTE]
+> **ESTORA is a portfolio project, not a real company.** Every listing, price, address, testimonial and contact detail is invented. The photographs are stock images from Unsplash.
+
+## Overview
+
+ESTORA shows what a complete real estate website needs, from the first page a buyer sees to the tools a small team uses behind it.
+
+- **Visitors** browse 26 fictional homes, search and filter them, save favorites and send inquiries.
+- **The team** signs in to a private admin panel to manage homes, photos and messages.
+
+It is one application: the website, admin panel, server code and database access live together in a single Next.js project.
+
+## Portfolio preview
+
+<div align="center">
+
+<img src="docs/portfolio/01-overview.webp" alt="Board 1: ESTORA overview with the homepage, a phone view and the technology list" width="100%">
+
+**1. Overview**
+
+<br>
+
+<img src="docs/portfolio/02-public-website.webp" alt="Board 2: the homepage, property catalog, property page, and search with filters" width="100%">
+
+**2. Public website:** homepage, catalog, property page and search
+
+<br>
+
+<img src="docs/portfolio/03-responsive.webp" alt="Board 3: ESTORA on desktop, tablet and mobile screens" width="100%">
+
+**3. Responsive experience:** desktop, tablet and mobile
+
+<br>
+
+<img src="docs/portfolio/04-admin.webp" alt="Board 4: admin dashboard, activity log, property list, photo manager and inquiry inbox" width="100%">
+
+**4. Admin dashboard:** real screens, shown with sample data
+
+<br>
+
+<img src="docs/portfolio/05-features.webp" alt="Board 5: eight full-stack features beside the two-factor login screen" width="100%">
+
+**5. Full-Stack features**
+
+</div>
+
+## Key features
+
+### Public website
+
+| Feature | What it does |
 | --- | --- |
-| Framework | Next.js 16 (App Router, Cache Components), React 19 |
-| Language | TypeScript, strict mode |
-| Styling | Tailwind CSS 4, design tokens in `src/app/globals.css` |
-| Animation | Motion |
-| Icons | Lucide React |
-| Forms | React Hook Form + Zod |
-| Database | PostgreSQL, Drizzle ORM |
-| Login | Better Auth |
-| Photo processing | sharp; stored locally, or in Vercel Blob |
-| Tests | Vitest + Testing Library; Playwright |
+| **Property catalog** | Shows published homes as photo cards, 12 to a page |
+| **Search and filters** | Finds homes by name, place or feature; filters by buy or rent, type, price, bedrooms, bathrooms, area and waterfront |
+| **Sorting and sharing** | Sorts by newest or price; every search lives in the URL, so it can be bookmarked or shared |
+| **Property pages** | Photo gallery with a full-screen viewer, key facts, similar homes and an inquiry form |
+| **Favorites** | Saves homes in the browser, with no account needed |
+| **Contact and inquiry forms** | Checks messages, blocks spam and saves them to the database |
 
-## Installation
+### Admin panel
 
-Requires **Node.js 22 or newer** (developed on 24).
+| Feature | What it does |
+| --- | --- |
+| **Dashboard** | Shows new inquiries, listing totals and recent activity |
+| **Property management** | Create, edit, preview, publish, archive and delete homes |
+| **Photo management** | Upload, describe, reorder and remove photos |
+| **Inquiry inbox** | Search messages, set a status, assign them and add team notes |
+| **Roles** | Owners control everything; editors cannot delete properties or inquiries, or manage the team |
+| **Two-factor login** | Every admin must use an authenticator app, with backup codes |
+| **Activity log** | Records sign-ins and changes |
 
-```bash
-npm install
+## Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| **Frontend** | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion, Lucide icons |
+| **Forms** | React Hook Form, Zod |
+| **Backend** | Next.js Server Actions and Route Handlers, sharp for photos |
+| **Database** | PostgreSQL, Drizzle ORM; PGlite for the local preview and tests |
+| **Authentication** | Better Auth, with two-factor login |
+| **Testing** | Vitest, Testing Library, Playwright, axe |
+| **Tooling** | ESLint, Docker Compose, GitHub Actions |
+
+## Architecture
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#F7F5F0", "primaryTextColor": "#20211F", "primaryBorderColor": "#A58B68", "lineColor": "#A58B68", "clusterBkg": "#EBE8E1", "clusterBorder": "#D8D4CC", "titleColor": "#20211F", "edgeLabelBackground": "#FFFFFF"}}}%%
+flowchart TB
+    visitor(["Visitor"])
+    team(["Owner or editor"])
+
+    subgraph app["Next.js application"]
+        pages["Public pages<br/>catalog, property pages"]
+        forms["Contact and inquiry forms"]
+        admin["Admin panel<br/>/admin"]
+        guard{"Session, 2FA<br/>and role check"}
+        auth["Better Auth"]
+        logic["Server code<br/>validation and business rules"]
+        photos["Photo processing<br/>sharp"]
+        orm["Drizzle ORM"]
+    end
+
+    db[("PostgreSQL")]
+    files[("Photo storage")]
+
+    visitor --> pages
+    visitor --> forms
+    team --> admin
+    admin --> guard
+    guard <--> auth
+    guard --> logic
+    forms -->|"rate limited"| logic
+    logic --> photos
+    logic --> orm
+    pages -->|"cached"| orm
+    auth --> orm
+    photos --> files
+    orm --> db
 ```
 
-npm prints peer-dependency warnings about ESLint 10. They are harmless: linting works.
+**How it works**
 
-## Try it without Docker
+1. **Frontend.** Pages are rendered on the server. Only interactive parts, such as the filters, gallery and forms, send JavaScript to the browser.
+2. **Public data.** Pages read published homes from the database and cache them. Saving a home in the admin panel refreshes those pages.
+3. **Admin access.** Each admin page and action checks the session, two-factor setup and role on the server. Hiding a button is never the only protection.
+4. **Data safety.** Each listing has a version number, so two people cannot overwrite each other's edits. Changes and their activity records are saved together.
+
+<details>
+<summary><strong>Project structure</strong></summary>
+
+```text
+src/
+  app/(site)/    Public pages
+  app/admin/     Admin panel
+  app/api/       Login, photo uploads, health check and clean-up
+  components/    User interface
+  data/          Sample listings and text
+  db/            Database tables, migrations and sample data loader
+  lib/           Shared code: filters, validation, formatting
+  server/        Server-only code: access, listings, inquiries, photos
+  proxy.ts       Redirects and 404 pages
+tests/           Unit, component and server tests
+e2e/             Browser tests
+scripts/         Setup, database and preview tools
+docs/            Portfolio images and notes
+```
+
+</details>
+
+## Security and testing
+
+### Security measures
+
+- **Accounts:** no public sign-up, required two-factor login and hashed passwords. Two-factor secrets and backup codes are encrypted.
+- **Abuse protection:** limited login attempts, limited form messages and a hidden spam trap.
+- **Uploads:** every photo is checked and re-encoded, which removes hidden data such as its location. Photos of unpublished homes stay private.
+- **Validation:** forms are checked again on the server, and the database rejects invalid records.
+- **Browser protection:** Content Security Policy, HSTS and other security headers.
+- **Secrets:** kept out of Git in `.env.local`.
+
+### Automated tests
+
+| Test | Passed | Failed | Skipped |
+| --- | ---: | ---: | ---: |
+| Code tests: unit, component and server | **222** | 0 | 0 |
+| Browser tests in Microsoft Edge | **58** | 0 | 0 |
+| Browser tests in Google Chrome | **58** | 0 | 0 |
+
+*Last run on a local Windows computer on December 11, 2026. The 58 browser tests are the same in both browsers.*
+
+ESLint, TypeScript and the production build also pass. Browser tests include automated accessibility checks with axe.
+
+### Real-world testing
+
+Automated tests are not the same as real use. ESTORA has **not** been tested with real customers, heavy traffic, a range of physical devices or an independent security audit. Firefox and Safari have not been verified either.
+
+## My role
+
+I directed this project from idea to final check. **I did not write every line of code myself:** an AI assistant wrote most of it under my direction.
+
+| Area | My contribution |
+| --- | --- |
+| **Project direction and requirements** | Set the goal, scope and rules, such as using only fictional data and protecting admin accounts |
+| **Feature planning and prioritization** | Decided what to build, what to fix first and what to leave for later |
+| **Design and UX decisions** | Guided the premium visual style and the portfolio presentation |
+| **Development guidance and implementation with AI assistance** | Gave detailed instructions and approved important changes |
+| **Testing, debugging and verification** | Requested repeated audits, reviewed the results and chose which problems to fix |
+| **Final quality control** | Decided when the project was ready to present |
+
+## Local installation
+
+### Requirements
+
+- [Node.js](https://nodejs.org/) 22 or newer
+- [Git](https://git-scm.com/)
+- An internet connection, for packages, fonts and photos
+- An authenticator app, only for the admin panel
+
+### Quick start
+
+No separate database or environment file is needed. The preview includes a small built-in database.
 
 ```bash
+git clone https://github.com/Ars-programming/estora.git
+cd estora
+npm install
 npm run preview
 ```
 
-Builds the site with a small built-in database and opens it at <http://localhost:3000>. Changes are kept in `.data/preview`. While it runs, make your login in a second terminal:
+Open <http://localhost:3000>. Press `Ctrl+C` in the terminal to stop.
+
+Changes are kept on your computer in `.data/preview`. This folder is private, so never share it.
+
+### Open the admin panel
+
+While the preview is running, create your login in a second terminal:
 
 ```bash
 npm run preview:admin
 ```
 
-Then sign in at <http://localhost:3000/admin>. You will need an authenticator app, such as Google Authenticator or Microsoft Authenticator. Run only one of this and the development server at a time. The preview is for trying things out: it is not meant for real data.
+Then sign in at <http://localhost:3000/admin> and follow the two-factor setup.
 
-## Development
+<details>
+<summary><strong>Development setup with PostgreSQL</strong></summary>
 
-Needs [Docker Desktop](https://www.docker.com/products/docker-desktop/), which runs the real database.
+<br>
+
+This needs [Docker Desktop](https://www.docker.com/products/docker-desktop/). Stop the preview first, because both use port 3000.
 
 ```bash
-npm run setup         # makes .env.local with strong random passwords
-npm run db:up         # starts the database
-npm run db:migrate    # creates its tables
-npm run db:seed       # adds the 26 sample listings
-npm run admin:create  # makes your login
-npm run dev
+npm run setup         # creates .env.local with random passwords
+npm run db:up         # starts PostgreSQL
+npm run db:migrate    # creates the tables
+npm run db:seed       # adds the 26 sample homes
+npm run admin:create  # creates your admin login
+npm run dev           # starts the site
 ```
 
-Open <http://localhost:3000>. Next time, only `npm run db:up` and `npm run dev` are needed. `npm run db:seed` never changes a listing that exists, but it does add back any sample listing you deleted.
+Next time, run only `npm run db:up` and `npm run dev`.
 
-## Environment variables
+</details>
 
-[`.env.example`](.env.example) lists and explains every one. The site refuses to start, and says why, if one is missing or unsafe.
+<details>
+<summary><strong>Environment variables</strong></summary>
 
-## Database
+<br>
+
+`npm run setup` creates `.env.local` for you. Never commit or share that file.
+
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Address of the PostgreSQL database |
+| `POSTGRES_PASSWORD` | Password of the local Docker database |
+| `BETTER_AUTH_SECRET` | Protects admin logins |
+| `BETTER_AUTH_URL` | Address of the site |
+| `STORAGE_DRIVER` | Where uploaded photos are kept |
+
+[`.env.example`](.env.example) explains these and the optional ones.
+
+</details>
+
+<details>
+<summary><strong>Useful commands</strong></summary>
+
+<br>
 
 | Command | What it does |
 | --- | --- |
-| `npm run db:generate` | After editing `src/db/schema.ts`, writes the SQL for the change into `src/db/migrations`. Read it before applying it |
-| `npm run db:migrate` | Applies new migrations. Safe to repeat |
-| `npm run db:backup` | Saves everything to `.data/backups`. It holds customers' messages, so keep it private |
-| `npm run db:restore -- <file>` | Restores into an **empty** database; refuses any other |
-| `npm run admin:reset` | Resets a forgotten password and two-step login |
+| `npm test` | Runs the code tests |
+| `npm run test:e2e` | Builds the site and runs the browser tests, in Microsoft Edge by default |
+| `npm run lint` | Checks code quality |
+| `npm run typecheck` | Checks TypeScript |
+| `npm run verify` | Runs all of the checks above |
+| `npm run build` | Makes a production build; needs the PostgreSQL setup |
+| `npm run db:generate` | Writes a migration after a database change |
+| `npm run db:backup` | Backs up the PostgreSQL database; needs the PostgreSQL tools |
+| `npm run db:restore -- <file>` | Restores a backup into an empty database |
+| `npm run admin:reset` | Resets a forgotten admin password and two-factor login |
 
-Back up before every migration. The backup commands need the PostgreSQL tools; if they are not found, set `PG_BIN` to their folder. Photos are not in the database backup: copy `.data/uploads` too.
+To run the browser tests in Google Chrome, set `PW_CHANNEL=chrome`.
 
-## Testing
+</details>
 
-| Command | What it does |
-| --- | --- |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | TypeScript; generates route types first, so it needs no build |
-| `npm run verify` | Lint, types, unit tests and browser tests, in that order |
-| `npm test` | Unit, component and server tests, on a throwaway database |
-| `npm run test:e2e` | Builds the site, then runs the browser tests on port 3100 |
-| `npm run check:images` | Confirms every photograph still loads |
-| `npm run screenshots` | Screenshots of each page at nine widths; needs the site running on port 3100 |
+## Project status and limitations
 
-Browser tests use the Microsoft Edge included with Windows. To test Firefox or Safari, run `npx playwright install firefox webkit` and set `PW_BROWSER=firefox` or `webkit`. For another Chromium browser, set `PW_CHANNEL=chrome`, or run `npx playwright install chromium` and set `PW_CHANNEL=chromium`.
+**Status:** complete as a local portfolio project. There is no public deployment.
 
-## Build
+- **Fictional content.** No home is for sale or rent, and some galleries combine photos of different houses.
+- **Small catalog.** All 26 homes are filtered in the browser, which would not suit thousands of listings.
+- **Short searches are broad.** For example, "spa" also finds "parking spaces".
+- **Mobile speed.** Property pages took about three seconds to show their main content on a simulated slow phone.
+- **Not included.** There are no maps, payments or customer accounts.
+- **Not tried yet.** Cloud photo storage and email alerts are built but have not been used with real services.
 
-```bash
-npm run build
-npm run start
-```
+---
 
-## Deployment
+<div align="center">
 
-One Vercel project runs everything. Nothing is deployed yet. In order:
+Project direction, requirements and testing by Arsen. Developed with AI assistance.
 
-1. Give this folder its own Git repository. Check that `.env.local`, `.data` and `.backup` are not in it.
-2. Create a hosted PostgreSQL database near your visitors, with two accounts: one that may change tables, and one for the site. Turn on automatic backups.
-3. On your computer, set `MIGRATION_DATABASE_URL` (first account, direct address rather than pooled, with TLS) and `APP_DATABASE_ROLE` (name of the second), then run `npm run db:migrate` and `npm run db:seed -- --allow-remote`.
-4. Create the Vercel project and a **private** Blob store in it. Set `DATABASE_URL` (second account, pooled address, with TLS), `BETTER_AUTH_URL` (the site's https address), a new `BETTER_AUTH_SECRET` and `STORAGE_DRIVER=blob`; Vercel adds `BLOB_READ_WRITE_TOKEN`. Set `NEXT_PUBLIC_SITE_URL` if there is a custom domain. The database must be reachable while building.
-5. Deploy, then run `npm run admin:create` on your computer against the hosted database.
-6. Check: `/api/health` answers `ok`; sign-in with two steps works; a photo uploads; a test inquiry arrives. Point an uptime monitor at `/api/health`.
-7. Practise a restore into a second, empty database. Before inviting real customers, replace the fictional content and have the privacy page reviewed.
-
-Preview deployments should use a separate database, never the production one. On a host other than Vercel, set `CLIENT_IP_HEADER` (see `.env.example`); the login and spam limits rely on it.
-
-## Architecture
-
-```
-src/
-  app/(site)/   Public pages
-  app/admin/    Admin area
-  app/api/      Login, photo uploads, health check
-  components/   admin, catalog, favorites, forms, home, layout, motion, property, ui
-  data/         Sample listings and editorial copy
-  db/           Tables, migrations, sample data loader
-  lib/          Code that also runs in the browser: filters, validation, formatting
-  server/       Code that never reaches the browser: login, listings, inquiries, storage
-  proxy.ts      404s, moved listings, and the shortcut to the login page
-tests/          Vitest
-e2e/            Playwright
-scripts/        Setup, database, preview and checking tools
-docs/           Specification, required assets, screenshots
-```
-
-- **Server Components by default.** Only interactive parts (header, catalog, gallery, favorites, forms, animation) ship JavaScript.
-- **Every admin page and action checks the session itself.** A test fails if one forgets to. The redirect in `proxy.ts` is only a convenience.
-- **Public pages are cached** and tagged `listings`. Saving a listing refreshes them all at once.
-- **Listings have a version number,** so two people editing at once cannot overwrite each other.
-- **Messages are saved before any email is sent,** so a mail failure never loses one.
-- **The URL is the catalog's state.** The server renders filtered searches itself, so shared links never flash other homes. `src/lib/filters.ts` holds pure functions that parse, apply and serialize it.
-- **Favorites** use `useSyncExternalStore`, so server and browser markup always match.
-- **Visited pages stay mounted.** Cache Components keeps recent pages hidden in the document, so element ids must be unique per page instance.
-- **Images** are resized by the Unsplash CDN through `src/lib/image-loader.ts`.
-
-## Current limitations
-
-- There is no payment or customer account, and all content is fictional.
-- Inquiries are kept until an owner deletes them, unless `INQUIRY_KEEP_DAYS` is set. Vercel then runs the clean-up daily (`vercel.json`); another host needs to call `/api/cleanup`.
-- A photo of a home taken off the site can stay in caches for up to an hour, for anyone who has its exact address.
-- Vercel Blob and email have been built but not tried, because they need accounts.
-- Favorites stay in one browser.
-- Photographs need an internet connection and are placeholders; see [docs/ASSETS-NEEDED.md](docs/ASSETS-NEEDED.md).
-- Browser tests run in Chromium-based browsers only, not Firefox or Safari.
+</div>

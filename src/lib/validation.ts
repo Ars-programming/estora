@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+// Zod is faster when it can build code from text, and tries it once to find out. The
+// security policy rightly refuses, which Firefox reports as an error. Do not try.
+z.config({ jitless: true });
+
 const name = z
   .string()
   .trim()

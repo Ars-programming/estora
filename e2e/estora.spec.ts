@@ -20,6 +20,12 @@ async function open(page: Page, url: string) {
   return response;
 }
 
+/** Waits until React controls this field, so typing into it is not lost on a slow computer. */
+async function hydrated(locator: Locator) {
+  await expect.poll(() => locator.evaluate((el) => Object.keys(el).some((key) => key.startsWith("__reactProps")))).toBe(true);
+  return locator;
+}
+
 let problems: string[] = [];
 
 test.beforeEach(async ({ page }) => {
@@ -33,6 +39,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.afterEach(() => {
+  // When a page is left, Safari (WebKit) reports each background page fetch it cancels
+  // as "due to access control checks". Visitors see nothing, so these are not problems.
+  problems = problems.filter((problem) => !/_rsc=\S+ due to access control checks/.test(problem));
   expect(problems, "no console, page or hydration errors").toEqual([]);
 });
 
@@ -381,7 +390,7 @@ test("4c. a shared search link arrives already filtered", async ({ request }) =>
 test("4d. one search is one step back", async ({ page }) => {
   await open(page, "/properties");
   const before = await page.evaluate(() => history.length);
-  const search = page.getByRole("searchbox", { name: /search by residence/i });
+  const search = await hydrated(page.getByRole("searchbox", { name: /search by residence/i }));
   await search.fill("villa");
   await expect(page).toHaveURL("/properties?q=villa");
   await search.press("Enter");

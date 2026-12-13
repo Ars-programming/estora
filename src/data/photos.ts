@@ -75,7 +75,7 @@ const SETS: Record<string, ReadonlyArray<readonly [id: string, alt: string]>> = 
     ["1501183638710-841dd1904471", "Sitting room with exposed beams and a timber fireplace"],
   ],
   "EST-1010": [
-    ["1602343168117-bb8ffe3e2e9f", "Two-story villa above a large turquoise pool"],
+    ["1599809275671-b5942cabc7a2", "Warm stucco villa with arched terraces and a pool at sunset"],
     ["1600210491892-03d54c0aaf87", "Living room with oak beams and arched windows"],
     ["1617806118233-18e1de247200", "Dining room with green velvet chairs and a round mirror"],
     ["1507089947368-19c1da9775ae", "White kitchen island with black stools and glass pendants"],
@@ -97,7 +97,7 @@ const SETS: Record<string, ReadonlyArray<readonly [id: string, alt: string]>> = 
   ],
   "EST-1013": [
     ["1580587771525-78b9dba3b914", "Modern villa with wide terraces and a garden pool"],
-    ["1571896349842-33c89424de2d", "Large pool and terrace glowing at dusk"],
+    ["1600596542815-ffad4c1539a9", "White modern villa with a roof terrace above a long pool"],
     ["1618221710640-c0eaaa2adb49", "Tall white living room with rust armchairs"],
     ["1556912167-f556f1f39fdf", "White kitchen with a long timber island"],
     ["1566665797739-1674de7a421a", "Bedroom with a blue upholstered wall and low lights"],
@@ -185,8 +185,8 @@ const SETS: Record<string, ReadonlyArray<readonly [id: string, alt: string]>> = 
     ["1583845112203-29329902332e", "Bedroom with whitewashed walls and a rattan screen"],
   ],
   "EST-1026": [
+    ["1533104816931-20fa691ff6ca", "Whitewashed island house with an outdoor stair and bougainvillea"],
     ["1582719508461-905c673771fd", "Pool deck with sun loungers overlooking the sea"],
-    ["1571003123894-1f0594d2b5d9", "Pool cabanas facing the sea at dusk"],
     ["1613553474179-e1eda3ea5734", "Plaster-walled bedroom with a steel-framed door"],
     ["1617325247661-675ab4b64ae2", "Bedroom with bleached oak and white linen"],
     ["1519710164239-da123dc03ef4", "White corner with a round table and tall leaves"],

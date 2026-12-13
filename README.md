@@ -9,6 +9,8 @@ built with Next.js, TypeScript and PostgreSQL.
 
 <img src="docs/portfolio/homepage.webp" alt="ESTORA homepage: a modern house at dusk behind the headline Homes of rare architecture and quiet distinction" width="100%">
 
+**[Live site: estora-tau.vercel.app](https://estora-tau.vercel.app)**
+
 [Preview](#portfolio-preview) · [Features](#key-features) · [Architecture](#architecture) · [My role](#my-role) · [Run it locally](#local-installation)
 
 </div>
@@ -299,7 +301,7 @@ To run the browser tests in Google Chrome, set `PW_CHANNEL=chrome`.
 
 ## Project status and limitations
 
-**Status:** complete as a local portfolio project. There is no public deployment.
+**Status:** complete, and live at <https://estora-tau.vercel.app> on Vercel, with a Neon PostgreSQL database and Vercel Blob for uploaded photos. The admin panel is private.
 
 - **Fictional content.** No home is for sale or rent, and some galleries combine photos of different houses.
 - **Small catalog.** All 26 homes are filtered in the browser, which would not suit thousands of listings.
